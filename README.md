@@ -1,59 +1,42 @@
-<div align="center">
-  <h1>Axe Prime Language Server</h1>
-  <p><strong>A highly advanced Lua language server that supports the Axe Prime API, powered by zero-compromise type definitions.</strong></p>
+# Axe Prime Language Server
 
-  [![Version](https://img.shields.io/badge/Version-1.0.2-pink.svg?style=for-the-badge&logo=visual-studio-code)](https://github.com/axeprimecs/axe-lua-extension)
-  [![License](https://img.shields.io/badge/License-MIT-orange.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-</div>
+Completion, hover documentation, type checking and snippets for the [Axe Prime Lua API](https://lua.axeprimecs.com), version 2.
 
-<hr>
-
-## ✨ Showcase
-
-Experience unparalleled autocompletion, real-time method signatures, and instant snippet injection tailored specifically for **Axe Prime**.
-
-### ⚡ Lightning-Fast Autocompletion
-Never guess another callback name or parameter. The extension knows the entire engine.
 ```lua
-callbacks.register("paint", function()
-    -- Full IntelliSense for engine, render, entities, ui, and more!
-    local local_pawn = entities.get_local_pawn()
-    if not local_pawn then return end
-    
-    render.text(10, 10, {255, 0, 0, 255}, "Axe Prime is injected.")
+local group = ui.group("Watermark")
+local enabled = group:toggle("Enabled", true)
+
+events.render:set(function()
+    if enabled.value then
+        render.text(nil, vec2(20, 20), color("#8b83e2"), "hello " .. globals.user())
+    end
 end)
 ```
 
-### 🧩 Rapid UI Prototyping Snippets
-Build your cheat's visual interface in seconds using built-in UI snippets. Type `ui_` and hit Tab.
-```lua
--- Standard Checkbox
-local bunnyhop_toggle = ui.check_box("Misc", "Movement", "Enable Bunnyhop")
+## Features
 
--- Advanced Multi-Combo
-local esp_flags = ui.multi_combo("Visuals", "ESP", "Flags", {"Armor", "Weapon", "Distance"})
+- **Completion** for every module, method, event and enum.
+- **Hover documentation** with parameters, defaults, needed permissions and a link to the docs.
+- **Typed callbacks.** In `events.create_move:set(function(cmd)`, the editor knows what `cmd` is.
+- **Warnings** for wrong names and wrong argument types.
+- **Snippets.** Type `axe` to see them.
+- **Axe Prime: Open Lua API Docs** in the command palette.
 
-local function on_create_move(cmd)
-    if bunnyhop_toggle:get_value() then
-        -- Execute hop logic
-    end
-end
-callbacks.register("create_move", on_create_move)
-```
+## Getting started
 
-## 🛠 Features
+1. Install the extension. It also installs [Lua](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) by sumneko, which does the language work.
+2. Open your scripts folder and a `.lua` file in it.
 
-- **Context-Aware Hovers:** Hover over any function (like `render.circle_filled`) to instantly read its parameter requirements and return values.
-- **Zero-Config Setup:** Just open a `.lua` file, and the Axe Prime environment is automatically loaded into your workspace.
-- **Boilerplate Reduction:** Type `forp`, `fori`, or `if` to generate complex Lua structures instantly.
+There is nothing to configure. The extension adds its API definitions to `Lua.workspace.library` in your user settings, and sets `Lua.runtime.version` to `LuaJIT` unless you have chosen a version yourself.
 
-## 📥 Installation
+## Coming from version 1
 
-1. Install the official [Lua Language Server](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) by sumneko.
-2. Install **Axe Prime Language Server**.
-3. Open any `.lua` file in your workspace. The API will automatically bind to your session.
+Version 2.0 of this extension describes version 2 of the API. Old names such as `events.register` or `entities.get_local_pawn` are marked as unknown; the [migration page](https://lua.axeprimecs.com/guide/migration) lists what replaced them.
 
-## 🐛 Issues & Support
+## Uninstalling
 
-Found a missing API definition? Want to suggest a new snippet? 
-Reach out on Discord or [Open an Issue](https://github.com/axeprimecs/axe-lua-extension/issues).
+Remove the entry that ends in `/api` from `Lua.workspace.library` in your user settings.
+
+## Problems
+
+Something missing or wrong? [Open an issue](https://github.com/axeprimecs/axe-beta-lua-extension/issues) or tell us on Discord.
