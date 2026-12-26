@@ -57,7 +57,8 @@ local lag_record_type = {}
 ---@field target entity Pawn that is about to be scanned.
 ---@field min_damage number Minimum damage, from 0 to 300.
 ---@field hitchance number Hit chance in percent, from 0 to 100.
----@field point_scale number Size of the multipoint area in percent, from 0 to 100.
+---@field point_scale number Size of the multipoint area in percent, from 0 to 100. Also sets `head_point_scale` unless you set that yourself.
+---@field head_point_scale number The same for head and neck.
 local aim_scan_context_type = {}
 
 ---A shot that is about to be fired.
@@ -70,6 +71,7 @@ local aim_scan_context_type = {}
 ---@field damage number Expected damage.
 ---@field hitchance number Hit chance the shot has to pass.
 ---@field backtrack integer How many ticks the shot goes back.
+---@field extrapolated integer How many ticks ahead the player is predicted, `0` for a normal shot.
 ---@field record_tick integer Tick of the record that is aimed at.
 local aim_point_context_type = {}
 
@@ -110,6 +112,7 @@ local aim_candidate_type = {}
 ---@field damage number Expected damage.
 ---@field hitchance number Hit chance the shot had to pass.
 ---@field backtrack integer How many ticks the shot went back.
+---@field extrapolated integer How many ticks ahead the player was predicted, `0` for a normal shot.
 ---@field tick integer Tick the shot was fired for.
 ---@field shoot_pos vec3 Where the bullet started.
 local aim_shot_type = {}
@@ -125,6 +128,7 @@ local aim_shot_type = {}
 ---@field damage number Damage that was dealt.
 ---@field predicted_damage number Damage that was expected.
 ---@field backtrack integer How many ticks the shot went back.
+---@field extrapolated integer How many ticks ahead the player was predicted, `0` for a normal shot.
 ---@field tick integer Tick the shot was fired for.
 ---@field shoot_pos vec3 Where the bullet started.
 ---@field point vec3 Point that was aimed at.
@@ -1625,6 +1629,34 @@ function aim_scan_context_type:hitboxes() end
 ---[Open the docs](https://lua.axeprimecs.com/global-functions/game/ragebot#aim_scan_contextset_hitboxes)
 ---@param names string[] Group names, see `:hitboxes()`.
 function aim_scan_context_type:set_hitboxes(names) end
+
+---Lists the hitbox groups that are preferred over the others.
+---
+---[Open the docs](https://lua.axeprimecs.com/global-functions/game/ragebot#aim_scan_contextpriority)
+---@return string[] # Group names, see `:hitboxes()`.
+function aim_scan_context_type:priority() end
+
+---Chooses the hitbox groups to prefer. A group that is not among the hitboxes to check is ignored.
+---
+---Needs the `rage` permission.
+---
+---[Open the docs](https://lua.axeprimecs.com/global-functions/game/ragebot#aim_scan_contextset_priority)
+---@param names string[] Group names, see `:hitboxes()`. An empty table removes the priority.
+function aim_scan_context_type:set_priority(names) end
+
+---Lists the hitbox groups that are checked at several points instead of only the centre.
+---
+---[Open the docs](https://lua.axeprimecs.com/global-functions/game/ragebot#aim_scan_contextmultipoint)
+---@return string[] # Group names, see `:hitboxes()`.
+function aim_scan_context_type:multipoint() end
+
+---Chooses the hitbox groups to check at several points. A group that is not among the hitboxes to check is ignored.
+---
+---Needs the `rage` permission.
+---
+---[Open the docs](https://lua.axeprimecs.com/global-functions/game/ragebot#aim_scan_contextset_multipoint)
+---@param names string[] Group names, see `:hitboxes()`. An empty table turns multipoint off.
+function aim_scan_context_type:set_multipoint(names) end
 
 ---Stops the shot.
 ---
